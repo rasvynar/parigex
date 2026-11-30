@@ -16,3 +16,6 @@ COPY --chown=librenms:librenms scripts/bulk_worker.php /opt/librenms/scripts/bul
 
 # Tema dan logo Parigex
 COPY --chown=librenms:librenms html/images/parigex* /opt/librenms/html/images/
+
+# Cache route bawaan image dibuat dari web.php upstream, hapus supaya route Parigex terbaca
+RUN rm -f /opt/librenms/bootstrap/cache/routes-v7.php
