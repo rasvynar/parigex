@@ -83,7 +83,7 @@ services:
 
   # Opsional, image tertutup. Aktifkan dengan COMPOSE_PROFILES=collector di .env
   collector:
-    image: ${COLLECTOR_IMAGE:-ghcr.io/rasvynar/parigex-collector:1.0.0-rc1}
+    image: ${COLLECTOR_IMAGE:-ghcr.io/rasvynar/parigex-collector:1.0.0-rc2}
     container_name: parigex_collector
     profiles: ["collector"]
     user: "${PUID}:${PGID}"

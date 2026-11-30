@@ -78,7 +78,7 @@ Collector menarik data AP dan client dari controller UniFi untuk halaman **Acces
 2. Login registry seperti langkah 3, lalu `docker compose pull && docker compose up -d`.
 3. Di Parigex (admin), buka **Pengaturan UniFi** dan isi data controller.
 
-Collector berjalan sebagai `PUID:PGID` yang sama dengan Parigex supaya bisa membaca konfigurasi controller. Image collector adalah produk terpisah dan berlisensi sendiri.
+Collector berjalan sebagai `PUID:PGID` yang sama dengan Parigex supaya bisa membaca konfigurasi controller. Collector adalah bagian dari repo Parigex dan berlisensi GPLv3 juga.
 
 ## Update
 
