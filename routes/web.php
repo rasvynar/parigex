@@ -104,6 +104,7 @@ Route::get('js/routes', ZiggyRoutesController::class)
 
 // WebUI
 Route::middleware(['auth'])->group(function (): void {
+    Route::post('unifi-setup/delete', [\App\Http\Controllers\UnifiSetupController::class, 'delete'])->middleware('can:admin')->name('unifi-setup.delete');
     Route::get('unifi-setup', [\App\Http\Controllers\UnifiSetupController::class, 'index'])->middleware('can:admin')->name('unifi-setup');
     Route::post('unifi-setup/test', [\App\Http\Controllers\UnifiSetupController::class, 'test'])->middleware('can:admin')->name('unifi-setup.test');
     Route::post('unifi-setup/save', [\App\Http\Controllers\UnifiSetupController::class, 'save'])->middleware('can:admin')->name('unifi-setup.save');
