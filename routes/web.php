@@ -104,6 +104,7 @@ Route::get('js/routes', ZiggyRoutesController::class)
 
 // WebUI
 Route::middleware(['auth'])->group(function (): void {
+    Route::get('device-tools/{device}/{tool}', [\App\Http\Controllers\DeviceToolsController::class, 'run'])->where('tool', 'ping|traceroute')->name('device-tools');
     Route::get('unifi-clients/tools/{tool}', [\App\Http\Controllers\ApToolsController::class, 'run'])->where('tool', 'ping|traceroute')->name('unifi-clients.tools');
     Route::post('unifi-setup/delete', [\App\Http\Controllers\UnifiSetupController::class, 'delete'])->middleware('can:admin')->name('unifi-setup.delete');
     Route::get('unifi-setup', [\App\Http\Controllers\UnifiSetupController::class, 'index'])->middleware('can:admin')->name('unifi-setup');

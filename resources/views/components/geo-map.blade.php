@@ -137,7 +137,36 @@
                                     }
                                     var marker = L.marker(new L.LatLng(device["lat"], device["lng"]), {title: device["sname"], icon: icon, zIndexOffset: z_offset});
                                     marker.bindPopup("<a href=\"" + device["url"] + "\"><img src=\"" + device["icon"] + "\" width=\"32\" height=\"32\" alt=\"\"> " + device["sname"] + "</a>");
-                                    markerCluster.addLayer(marker);
+                                    marker.on('popupopen', function (ev) {
+    var box = ev.popup.getElement();
+    if (!box || box.querySelector('.uc-tools')) { return; }
+    var wrap = document.createElement('div');
+    wrap.className = 'uc-tools';
+    wrap.style.marginTop = '6px';
+    var out = document.createElement('pre');
+    out.style.cssText = 'display:none;margin-top:6px;max-height:220px;min-width:280px;overflow:auto;font-size:11px;white-space:pre-wrap;background:#f5f5f5;color:#222;';
+    [['ping', 'Ping'], ['traceroute', 'Traceroute']].forEach(function (t) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-xs btn-default';
+        btn.style.marginRight = '4px';
+        btn.textContent = t[1];
+        btn.addEventListener('click', function () {
+            out.style.display = 'block';
+            out.textContent = 'Menjalankan ' + t[0] + '...';
+            ev.popup.update();
+            fetch('{{ url("device-tools") }}/' + device_id + '/' + t[0], {credentials: 'same-origin'})
+                .then(function (r) { return r.ok ? r.text() : 'Error HTTP ' + r.status; })
+                .then(function (txt) { out.textContent = txt; ev.popup.update(); })
+                .catch(function () { out.textContent = 'Gagal menghubungi server'; });
+        });
+        wrap.appendChild(btn);
+    });
+    wrap.appendChild(out);
+    var content = box.querySelector('.leaflet-popup-content');
+    if (content) { content.appendChild(wrap); ev.popup.update(); }
+});
+markerCluster.addLayer(marker);
 
                                     if (@json($showDependencies)) {
                                         $.each(device["parents"], function(parent_idx, parent_id) {
