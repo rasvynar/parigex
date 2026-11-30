@@ -104,6 +104,8 @@ Route::get('js/routes', ZiggyRoutesController::class)
 
 // WebUI
 Route::middleware(['auth'])->group(function (): void {
+    Route::get('unifi-clients', [\App\Http\Controllers\UnifiClientsController::class, 'index'])->name('unifi-clients');
+    Route::get('unifi-clients/data', [\App\Http\Controllers\UnifiClientsController::class, 'data'])->name('unifi-clients.data');
     // pages
     Route::post('alert/{fault}/ack', [AlertController::class, 'ack'])->name('alert.ack');
     Route::post('fault/{fault}/ack', [AlertController::class, 'ack'])->name('fault.ack');
