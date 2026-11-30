@@ -117,6 +117,7 @@
         }
     </style>
     @yield('style')
+    <link href="{{ asset('images/parigex-theme.css') }}?v=1" rel="stylesheet">
 </head>
 <body>
 <div class="container">
@@ -201,5 +202,6 @@
     checkStepStatus();
 </script>
 @yield('scripts')
+<div class="parigex-powered">Powered by <a href="https://www.librenms.org" target="_blank" rel="noopener">LibreNMS</a></div>
 </body>
 </html>

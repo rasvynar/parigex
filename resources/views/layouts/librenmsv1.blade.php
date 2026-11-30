@@ -108,6 +108,7 @@
         <script src="{{ asset('js/register-service-worker.js') }}" defer></script>
     @endauth
     @yield('javascript')
+    <link href="{{ asset('images/parigex-theme.css') }}?v=1" rel="stylesheet">
 </head>
 <body>
 @if(Auth::check())
@@ -132,5 +133,6 @@
 <x-toast />
 
 @stack('scripts')
+<div class="parigex-powered">Powered by <a href="https://www.librenms.org" target="_blank" rel="noopener">LibreNMS</a></div>
 </body>
 </html>

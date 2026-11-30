@@ -53,6 +53,7 @@
         @media (min-width: 575px) {
             .hidden-xs-down { display: initial; }
         }</style>
+    <link href="{{ asset('images/parigex-theme.css') }}?v=1" rel="stylesheet">
 </head>
 <body>
 <div class="exception-summary">
@@ -80,5 +81,6 @@
         <p>{{ __("Please include this Error-ID when reporting problems:") }} <b>{{ Flare::sentReports()->latestUuid() }}</b></p>
     @endif
 </div>
+<div class="parigex-powered">Powered by <a href="https://www.librenms.org" target="_blank" rel="noopener">LibreNMS</a></div>
 </body>
 </html>
