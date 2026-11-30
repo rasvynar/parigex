@@ -39,7 +39,40 @@
                         }
 
                         var marker = L.marker(new L.LatLng(device.lat, device.lng), markerData);
-                        marker.bindPopup(`<a href="${device.url}">${device.sname}</a>`);
+                        var uc_box = document.createElement('div');
+                        var uc_link = document.createElement('a');
+                        uc_link.href = device.url;
+                        uc_link.textContent = device.sname;
+                        uc_box.appendChild(uc_link);
+                        var uc_wrap = document.createElement('div');
+                        uc_wrap.className = 'uc-tools';
+                        uc_wrap.style.marginTop = '6px';
+                        var uc_out = document.createElement('pre');
+                        uc_out.style.cssText = 'display:none;margin-top:6px;max-height:220px;min-width:280px;overflow:auto;font-size:11px;white-space:pre-wrap;background:#f5f5f5;color:#222;';
+                        var uc_upd = function () {
+                            var p = marker.getPopup();
+                            if (p) { p.update(); }
+                        };
+                        [['ping', 'Ping'], ['traceroute', 'Traceroute']].forEach(function (t) {
+                            var btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'btn btn-xs btn-default';
+                            btn.style.marginRight = '4px';
+                            btn.textContent = t[1];
+                            btn.addEventListener('click', function () {
+                                uc_out.style.display = 'block';
+                                uc_out.textContent = 'Menjalankan ' + t[0] + '...';
+                                uc_upd();
+                                fetch('{{ url("device-tools") }}/' + device.id + '/' + t[0], {credentials: 'same-origin'})
+                                    .then(function (r) { return r.ok ? r.text() : 'Error HTTP ' + r.status; })
+                                    .then(function (txt) { uc_out.textContent = txt; uc_upd(); })
+                                    .catch(function () { uc_out.textContent = 'Gagal menghubungi server'; uc_upd(); });
+                            });
+                            uc_wrap.appendChild(btn);
+                        });
+                        uc_wrap.appendChild(uc_out);
+                        uc_box.appendChild(uc_wrap);
+                        marker.bindPopup(uc_box);
                         return marker;
                     });
 
