@@ -87,6 +87,21 @@ class GlobeController extends WidgetController
             // indicate the number of up items before the itemized down
             $down_items->prepend($up . '&nbsp;' . ucfirst((string) $data['markers']) . '&nbsp;OK');
 
+            // uc-gt: tombol ping/traceroute per device
+            $uc_tools = '';
+            if ($data['markers'] == 'devices') {
+                foreach ($location->devices->take(10) as $uc_dev) {
+                    $uc_id = (int) $uc_dev->device_id;
+                    $uc_tools .= '<div style="margin-top:4px;white-space:nowrap"><b>' . htmlentities((string) $uc_dev->displayName()) . '</b> '
+                        . '<button type="button" class="uc-gt btn btn-xs btn-default" data-id="' . $uc_id . '" data-tool="ping">Ping</button> '
+                        . '<button type="button" class="uc-gt btn btn-xs btn-default" data-id="' . $uc_id . '" data-tool="traceroute">Traceroute</button></div>';
+                }
+                if ($uc_tools !== '') {
+                    $uc_tools = '<hr style="margin:4px 0"/>' . $uc_tools
+                        . '<pre class="uc-gt-out" style="display:none;margin:6px 0 0;max-height:200px;min-width:260px;overflow:auto;font-size:11px;white-space:pre-wrap;background:#f5f5f5;color:#222"></pre>';
+                }
+            }
+
             if ($count > 0) {
                 $locations->push([
                     $location->lat,
@@ -94,7 +109,7 @@ class GlobeController extends WidgetController
                     htmlentities((string) $location->location),
                     Number::calculatePercent($count - $up, $count), // percent down
                     $count,
-                    $down_items->implode(',<br/> '),
+                    $down_items->implode(',<br/> ') . $uc_tools,
                 ]);
             }
         }
