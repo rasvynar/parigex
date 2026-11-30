@@ -491,7 +491,9 @@
                                 class="tw:md:hidden tw:2xl:inline-block">{{ __('wireless.title') }}</span></a>
                         <ul class="dropdown-menu">
                         {{-- uc-ap-menu --}}
+                                @can('admin')
                                 <li><a href="{{ url('unifi-clients') }}"><i class="fa fa-wifi fa-fw fa-lg" aria-hidden="true"></i> Access Point</a></li>
+                                @endcan
                         @foreach($wireless_menu as $wireless_menu_entry)
                                 <li><a href="{{ url('wireless/metric=' . $wireless_menu_entry->sensor_class->value) }}"><i class="fa fa-{{ $wireless_menu_entry->icon() }} fa-fw fa-lg" aria-hidden="true"></i> {{ $wireless_menu_entry->classDescr() }}</a></li>
                         @endforeach

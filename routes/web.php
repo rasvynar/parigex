@@ -111,13 +111,13 @@ Route::middleware(['auth'])->group(function (): void {
     Route::get('bulk-add/report/{job}', [\App\Http\Controllers\BulkAddController::class, 'report'])->where('job', '[a-f0-9]{16}')->name('bulk-add.report');
     Route::get('port-traffic/{port}', [\App\Http\Controllers\PortTrafficController::class, 'data'])->name('port-traffic');
     Route::get('device-tools/{device}/{tool}', [\App\Http\Controllers\DeviceToolsController::class, 'run'])->where('tool', 'ping|traceroute')->name('device-tools');
-    Route::get('unifi-clients/tools/{tool}', [\App\Http\Controllers\ApToolsController::class, 'run'])->where('tool', 'ping|traceroute')->name('unifi-clients.tools');
+    Route::get('unifi-clients/tools/{tool}', [\App\Http\Controllers\ApToolsController::class, 'run'])->where('tool', 'ping|traceroute')->middleware('can:admin')->name('unifi-clients.tools');
     Route::post('unifi-setup/delete', [\App\Http\Controllers\UnifiSetupController::class, 'delete'])->middleware('can:admin')->name('unifi-setup.delete');
     Route::get('unifi-setup', [\App\Http\Controllers\UnifiSetupController::class, 'index'])->middleware('can:admin')->name('unifi-setup');
     Route::post('unifi-setup/test', [\App\Http\Controllers\UnifiSetupController::class, 'test'])->middleware('can:admin')->name('unifi-setup.test');
     Route::post('unifi-setup/save', [\App\Http\Controllers\UnifiSetupController::class, 'save'])->middleware('can:admin')->name('unifi-setup.save');
-    Route::get('unifi-clients', [\App\Http\Controllers\UnifiClientsController::class, 'index'])->name('unifi-clients');
-    Route::get('unifi-clients/data', [\App\Http\Controllers\UnifiClientsController::class, 'data'])->name('unifi-clients.data');
+    Route::get('unifi-clients', [\App\Http\Controllers\UnifiClientsController::class, 'index'])->middleware('can:admin')->name('unifi-clients');
+    Route::get('unifi-clients/data', [\App\Http\Controllers\UnifiClientsController::class, 'data'])->middleware('can:admin')->name('unifi-clients.data');
     // pages
     Route::post('alert/{fault}/ack', [AlertController::class, 'ack'])->name('alert.ack');
     Route::post('fault/{fault}/ack', [AlertController::class, 'ack'])->name('fault.ack');
