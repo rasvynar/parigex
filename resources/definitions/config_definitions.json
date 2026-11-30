@@ -6594,7 +6594,7 @@
             "type": "text"
         },
         "project_name": {
-            "default": "LibreNMS",
+            "default": "Parigex",
             "type": "text"
         },
         "prometheus.enable": {
@@ -7435,6 +7435,7 @@
             "type": "directory"
         },
         "title_image": {
+            "default": "images/parigex1.png",
             "group": "webui",
             "section": "style",
             "order": 3,
