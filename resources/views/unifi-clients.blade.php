@@ -8,6 +8,7 @@
     <div class="panel-heading">
       <strong><i class="fa fa-wifi"></i> Access Point</strong>
       <span class="pull-right">
+        @can('admin')<a href="{{ url('unifi-setup') }}"><i class="fa fa-cog"></i> Pengaturan</a> &nbsp;|&nbsp; @endcan
         Refresh:
         <select id="uc-interval">
           <option value="5">5</option><option value="10">10</option>
