@@ -201,6 +201,7 @@
                         @can('device.create')
                         <li><a href="{{ url('addhost') }}"><i class="fa fa-plus fa-fw fa-lg"
                                                               aria-hidden="true"></i> {{ __('Add Device') }}</a></li>
+                        <li><a href="{{ url('bulk-add') }}"><i class="fa fa-list-ul fa-fw fa-lg" aria-hidden="true"></i> Bulk Add Devices</a></li>
                         @endcan
                         @can('device.delete')
                         <li><a href="{{ route('device.delete') }}"><i class="fa fa-trash fa-fw fa-lg"
