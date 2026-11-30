@@ -1,39 +1,106 @@
 # Parigex: instalasi
 
-Prasyarat: Linux dengan Docker dan Docker Compose v2, port 2607/TCP terbuka, dan token GitHub (read-only) dari PT Jamparing Masagi.
+Panduan ini untuk server baru (Ubuntu 22.04 / 24.04). Jalankan berurutan dari atas ke bawah.
 
-## Pasang
+Kebutuhan: akses internet, port **2607/TCP** bisa dibuka, dan **token GitHub read-only** dari PT Jamparing Masagi (untuk menarik image private).
+
+## 1. Masuk sebagai root
 
 ```bash
-tar xzf parigex-deploy.tar.gz
-cd parigex-deploy
-sudo bash install.sh
+sudo -i
 ```
 
-Skrip akan meminta token (tidak tampil di layar), lalu memasang semuanya. Setelah selesai, buka `http://IP-SERVER:2607` dan ikuti wizard install (buat admin). Lalu jalankan sekali:
+## 2. Pasang paket dasar dan Docker
 
 ```bash
-chmod 600 data/.env
+apt update
+apt install -y git curl ca-certificates openssl docker.io docker-compose-v2
+systemctl enable --now docker
+```
+
+Cek hasilnya:
+
+```bash
+docker --version
+docker compose version
+systemctl is-active docker
+```
+
+Harus tampil versi Docker, versi Compose v2, dan kata `active`.
+
+Kalau `docker-compose-v2` tidak ditemukan, pasang Docker dengan skrip resmi sebagai gantinya:
+
+```bash
+curl -fsSL https://get.docker.com | sh
+```
+
+## 3. Firewall
+
+Cek apakah firewall aktif:
+
+```bash
+ufw status
+```
+
+Kalau `inactive`, tidak ada yang perlu dilakukan. Kalau `active`:
+
+```bash
+ufw allow 2607/tcp
+```
+
+## 4. Ambil file instalasi
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/rasvynar/parigex.git /opt/parigex-src
+cd /opt/parigex-src
+git sparse-checkout set deploy
+cd deploy
+ls -l
+```
+
+Harus tampil empat file: `README.md`, `docker-compose.yml`, `env.example`, `install.sh`.
+
+## 5. Siapkan token
+
+Buat token di GitHub: Settings, Developer settings, Personal access tokens, Tokens (classic). Pilih scope **`read:packages`** saja. Salin tokennya. Jangan kirim token lewat chat atau email.
+
+## 6. Pasang
+
+```bash
+bash install.sh
+```
+
+Skrip akan:
+- membuat `.env` dengan password database acak (izin 600),
+- menanyakan apakah collector UniFi diaktifkan (jawab `y` kalau pakai UniFi),
+- meminta token (ketikan tidak tampil di layar, itu normal),
+- mengunduh image, menjalankan semuanya, lalu menghapus login registry.
+
+## 7. Selesaikan di browser
+
+Buka `http://IP-SERVER:2607` dan ikuti wizard install (buat akun admin). Setelah wizard selesai, jalankan sekali:
+
+```bash
+chmod 600 /opt/parigex-src/deploy/data/.env
 ```
 
 ## Update
 
-Ganti isi folder dengan `parigex-deploy.tar.gz` versi baru (file `.env`, `data/`, dan `db/` jangan dihapus), lalu:
-
 ```bash
-sudo bash install.sh
+cd /opt/parigex-src && git pull
+cd deploy && bash install.sh
 ```
 
-Backup `data/` dan `db/` dulu sebelum update besar.
+File `.env`, `data/`, dan `db/` tidak ditimpa. Backup `data/` dan `db/` dulu sebelum update besar.
 
 ## Collector UniFi (opsional)
 
-Pilih `y` saat ditanya oleh skrip, atau tambahkan `COMPOSE_PROFILES=collector` ke `.env` lalu jalankan ulang `install.sh`. Isi data controller di menu **Pengaturan UniFi** (admin).
+Pilih `y` saat ditanya oleh skrip, atau tambahkan `COMPOSE_PROFILES=collector` ke `.env` lalu jalankan ulang `bash install.sh`. Isi data controller di menu **Pengaturan UniFi** (admin).
 
 ## Data yang wajib dicadangkan
 
-`data/` (termasuk `data/.env`) dan `db/`.
+Folder `data/` (termasuk `data/.env`) dan `db/` di dalam `/opt/parigex-src/deploy`.
 
 ## Lisensi
 
-Parigex adalah turunan LibreNMS dan berlisensi GPLv3, termasuk collector. Source setiap rilis tersedia atas permintaan lewat tag git yang sama dengan tag image. Lihat `NOTICE`.
+Parigex adalah turunan LibreNMS dan berlisensi GPLv3, termasuk collector. Source setiap rilis ada di repo ini, tag git sama dengan tag image. Lihat `NOTICE`.
