@@ -1,0 +1,82 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: parigex_db
+    command:
+      - "mysqld"
+      - "--innodb-file-per-table=1"
+      - "--lower-case-table-names=0"
+      - "--character-set-server=utf8mb4"
+      - "--collation-server=utf8mb4_unicode_ci"
+    volumes:
+      - "./db:/var/lib/mysql"
+    environment:
+      - "TZ=${TZ}"
+      - "MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}"
+      - "MYSQL_DATABASE=${MYSQL_DATABASE}"
+      - "MYSQL_USER=${MYSQL_USER}"
+      - "MYSQL_PASSWORD=${MYSQL_PASSWORD}"
+    restart: always
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: parigex_redis
+    environment:
+      - "TZ=${TZ}"
+    restart: always
+
+  parigex:
+    image: ${PARIGEX_IMAGE}
+    container_name: parigex
+    hostname: parigex
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    ports:
+      - "26107:8000"
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - "./data:/data"
+    environment:
+      - "TZ=${TZ}"
+      - "PUID=${PUID}"
+      - "PGID=${PGID}"
+      - "DB_HOST=db"
+      - "DB_NAME=${MYSQL_DATABASE}"
+      - "DB_USER=${MYSQL_USER}"
+      - "DB_PASSWORD=${MYSQL_PASSWORD}"
+      - "REDIS_HOST=redis"
+      - "REDIS_PORT=6379"
+      - "REDIS_DB=0"
+      - "CACHE_DRIVER=redis"
+      - "SESSION_DRIVER=redis"
+    restart: always
+
+  dispatcher:
+    image: ${PARIGEX_IMAGE}
+    container_name: parigex_dispatcher
+    hostname: parigex-dispatcher
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    depends_on:
+      - parigex
+      - redis
+    volumes:
+      - "./data:/data"
+    environment:
+      - "TZ=${TZ}"
+      - "PUID=${PUID}"
+      - "PGID=${PGID}"
+      - "DB_HOST=db"
+      - "DB_NAME=${MYSQL_DATABASE}"
+      - "DB_USER=${MYSQL_USER}"
+      - "DB_PASSWORD=${MYSQL_PASSWORD}"
+      - "REDIS_HOST=redis"
+      - "REDIS_PORT=6379"
+      - "REDIS_DB=0"
+      - "DISPATCHER_NODE_ID=dispatcher1"
+      - "SIDECAR_DISPATCHER=1"
+    restart: always
