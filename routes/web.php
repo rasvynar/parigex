@@ -104,6 +104,11 @@ Route::get('js/routes', ZiggyRoutesController::class)
 
 // WebUI
 Route::middleware(['auth'])->group(function (): void {
+    Route::get('bulk-add', [\App\Http\Controllers\BulkAddController::class, 'index'])->name('bulk-add');
+    Route::get('bulk-add/controller-aps', [\App\Http\Controllers\BulkAddController::class, 'controllerAps'])->name('bulk-add.aps');
+    Route::post('bulk-add/start', [\App\Http\Controllers\BulkAddController::class, 'start'])->name('bulk-add.start');
+    Route::get('bulk-add/status/{job}', [\App\Http\Controllers\BulkAddController::class, 'status'])->where('job', '[a-f0-9]{16}')->name('bulk-add.status');
+    Route::get('bulk-add/report/{job}', [\App\Http\Controllers\BulkAddController::class, 'report'])->where('job', '[a-f0-9]{16}')->name('bulk-add.report');
     Route::get('port-traffic/{port}', [\App\Http\Controllers\PortTrafficController::class, 'data'])->name('port-traffic');
     Route::get('device-tools/{device}/{tool}', [\App\Http\Controllers\DeviceToolsController::class, 'run'])->where('tool', 'ping|traceroute')->name('device-tools');
     Route::get('unifi-clients/tools/{tool}', [\App\Http\Controllers\ApToolsController::class, 'run'])->where('tool', 'ping|traceroute')->name('unifi-clients.tools');
