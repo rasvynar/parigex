@@ -1,0 +1,16 @@
+Parigex
+=======
+
+Parigex adalah turunan (fork) dari LibreNMS (https://www.librenms.org),
+dikembangkan oleh PT Jamparing Masagi.
+
+LibreNMS dirilis di bawah GNU General Public License versi 3. Parigex,
+termasuk perubahan, tambahan fitur, dan collector UniFi di folder collector/,
+dirilis di bawah lisensi yang sama. Teks lengkap ada di LICENSE.txt.
+
+Hak cipta atas kode LibreNMS dipegang oleh para kontributornya
+(lihat https://github.com/librenms/librenms/graphs/contributors).
+Seluruh pemberitahuan hak cipta dan header lisensi asli dipertahankan.
+
+Source code Parigex untuk setiap rilis tersedia atas permintaan lewat tag git
+yang sama dengan tag image (contoh: image 26.10.2-p1 berasal dari tag 26.10.2-p1).
