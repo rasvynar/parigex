@@ -33,6 +33,8 @@
     <div class="panel-heading">
       <strong>Client di <span id="uc-ap-name"></span></strong>
       <a href="#" id="uc-close" class="pull-right">Tutup</a>
+      <span class="pull-right" style="margin-right:12px"><button type="button" class="btn btn-xs btn-default" id="uc-ping">Ping</button> <button type="button" class="btn btn-xs btn-default" id="uc-trace">Traceroute</button></span>
+      <pre id="uc-tool-out" style="display:none;clear:both;margin:8px 0 0;max-height:320px;overflow:auto"></pre>
     </div>
     <div class="table-responsive">
       <table class="table table-condensed table-hover">
@@ -116,6 +118,33 @@
   document.getElementById('uc-close').addEventListener('click', function (e) {
     e.preventDefault(); selectedAp = null; render();
   });
+  // --- Ping / Traceroute AP ---
+  var toolsUrl = "{{ url('unifi-clients/tools') }}";
+  var toolOut = document.getElementById('uc-tool-out');
+  var toolMac = null, toolSeq = 0;
+  function clearTool() {
+    toolSeq++; toolMac = null;
+    toolOut.style.display = 'none'; toolOut.textContent = '';
+  }
+  function runTool(tool) {
+    var ap = last.aps.filter(function (a) { return a.mac === selectedAp; })[0];
+    if (!ap || !ap.ip) { return; }
+    var seq = ++toolSeq;
+    toolMac = ap.mac;
+    toolOut.style.display = '';
+    toolOut.textContent = 'Menjalankan ' + tool + ' ke ' + ap.ip + ' ...';
+    fetch(toolsUrl + '/' + tool + '?ip=' + encodeURIComponent(ap.ip), {credentials: 'same-origin'})
+      .then(function (r) { return r.text().then(function (t) { return r.ok ? t : 'Error HTTP ' + r.status; }); })
+      .catch(function (err) { return 'Gagal: ' + err; })
+      .then(function (t) { if (seq === toolSeq) { toolOut.textContent = t; } });
+  }
+  document.getElementById('uc-ping').addEventListener('click', function () { runTool('ping'); });
+  document.getElementById('uc-trace').addEventListener('click', function () { runTool('traceroute'); });
+  document.querySelector('#uc-ap-table tbody').addEventListener('click', function (e) {
+    var tr = e.target.closest('tr[data-mac]');
+    if (tr && tr.getAttribute('data-mac') !== toolMac) { clearTool(); }
+  });
+  document.getElementById('uc-close').addEventListener('click', clearTool);
   load();
 })();
 </script>
