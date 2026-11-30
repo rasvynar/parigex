@@ -33,7 +33,7 @@ services:
       - NET_ADMIN
       - NET_RAW
     ports:
-      - "26107:8000"
+      - "2607:8000"
     depends_on:
       - db
       - redis
@@ -79,4 +79,18 @@ services:
       - "REDIS_DB=0"
       - "DISPATCHER_NODE_ID=dispatcher1"
       - "SIDECAR_DISPATCHER=1"
+    restart: always
+
+  # Opsional, image tertutup. Aktifkan dengan COMPOSE_PROFILES=collector di .env
+  collector:
+    image: ${COLLECTOR_IMAGE:-ghcr.io/rasvynar/parigex-collector:1.0.0-rc1}
+    container_name: parigex_collector
+    profiles: ["collector"]
+    user: "${PUID}:${PGID}"
+    depends_on:
+      - parigex
+    volumes:
+      - "./data:/data"
+    environment:
+      - "TZ=${TZ}"
     restart: always
