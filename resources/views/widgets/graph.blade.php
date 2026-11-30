@@ -1,3 +1,6 @@
+@if(($graph_type ?? '') === 'port_bits' && ! empty($graph_port))
+@include('uc-traffic')
+@else
 <div class="dashboard-graph">
     <a href="graphs/{{ implode('/', $params) }}/type={{ $graph_type }}/from={{ $from }}/to={{ $to }}">
         <img class="minigraph-image"
@@ -7,3 +10,4 @@
         />
     </a>
 </div>
+@endif
