@@ -5,6 +5,15 @@ Tidak perlu token GitHub. Versi dengan token ada di `README.md`.
 
 Kebutuhan: akses internet dan port **2607/TCP** bisa dibuka.
 
+
+## 0. Kalo miror lambat lakukan ini
+
+```bash
+cp /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.bak
+sed -i 's|http://id.archive.ubuntu.com/ubuntu/|http://archive.ubuntu.com/ubuntu/|' /etc/apt/sources.list.d/ubuntu.sources
+diff /etc/apt/sources.list.d/ubuntu.sources.bak /etc/apt/sources.list.d/ubuntu.sources
+```
+
 ## 1. Masuk sebagai root
 
 ```bash
