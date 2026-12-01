@@ -7,6 +7,7 @@ LABEL org.opencontainers.image.title="Parigex" \
 # Controller (baru + GlobeController) dan view (baru + yang diubah)
 COPY --chown=librenms:librenms app/Http/Controllers/ /opt/librenms/app/Http/Controllers/
 COPY --chown=librenms:librenms resources/views/ /opt/librenms/resources/views/
+COPY --chown=librenms:librenms lang/en/ /opt/librenms/lang/en/
 
 # File tunggal yang diubah atau ditambah
 COPY --chown=librenms:librenms routes/web.php /opt/librenms/routes/web.php
