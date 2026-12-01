@@ -117,7 +117,7 @@
         }
     </style>
     @yield('style')
-    <link href="{{ asset('images/parigex-theme.css') }}?v=2" rel="stylesheet">
+    <link href="{{ asset('images/parigex-theme.css') }}?v=3" rel="stylesheet">
 </head>
 <body>
 <div class="container">
