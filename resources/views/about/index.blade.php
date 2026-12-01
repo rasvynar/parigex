@@ -98,7 +98,7 @@
 
         <table class='table table-condensed'>
 
-            @can('reporting.update')
+            @if(false)
             <tr>
                 <td colspan='4'>
                     <div>
@@ -117,7 +117,7 @@
                     @endif
                 </td>
             </tr>
-            @endcan
+            @endif
 
             <tr>
                 <td><i class='fa fa-fw fa-server fa-lg icon-theme' aria-hidden='true'></i> <b>{{ __('Devices') }}</b></td>
