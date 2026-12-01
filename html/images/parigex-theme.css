@@ -30,3 +30,36 @@ div:has(> header + [id^="widget_body_"]) > header{background:rgba(255,255,255,.0
 .js-plotly-plot .gridlayer path{stroke:rgba(255,255,255,.07)!important}
 .js-plotly-plot .zerolinelayer path{stroke:rgba(255,255,255,.18)!important}
 .js-plotly-plot .xtick text,.js-plotly-plot .ytick text,.js-plotly-plot .g-ytitle text,.js-plotly-plot .g-xtitle text{fill:#9ca3af!important}
+
+/* install wizard: header logo gelap, nyambung dengan tema */
+.primary-panel .card-img-top{background:var(--px-bg)!important}
+#progress-icons{background:linear-gradient(to bottom,var(--px-bg) 50%,var(--px-surface) 50%)!important}
+.install-progress{background-color:var(--px-border)!important}
+.install-progress.complete{background-color:var(--px-red)!important}
+.btn-circle.btn-outline-info:not(:hover),.btn-circle.btn-primary-info:not(:hover){background-color:var(--px-surface)!important}
+
+/* install wizard: kartu, logo, tagline, form (gaya Parigex) */
+.primary-panel{border-radius:18px!important;overflow:hidden;background:var(--px-surface)!important;border:1px solid var(--px-border)!important;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 40px rgba(225,29,46,.08)!important}
+.primary-panel>.card-img-top{display:flex;flex-direction:column}
+.primary-panel>.card-img-top>img{order:1;width:auto;max-width:100%;height:auto;max-height:140px;margin:0 auto;object-fit:contain}
+.primary-panel>.card-img-top::after{content:"NETWORK MONITORING SYSTEM";order:2;text-align:center;letter-spacing:.32em;font-size:.68rem;color:#9ca3af;padding:0 0 1.4rem}
+.primary-panel #progress-icons{order:3}
+.primary-panel .form-control{background:#0a0f1c!important;border:1px solid var(--px-border)!important;color:#e5e7eb!important;border-radius:12px;padding:.6rem 1rem;height:auto}
+.primary-panel .form-control:focus{border-color:var(--px-red)!important;box-shadow:0 0 0 3px rgba(225,29,46,.2)!important}
+.primary-panel .btn-primary{background:linear-gradient(90deg,#dc2626,#f97316)!important;border:0!important;border-radius:12px;padding:.6rem 1.6rem;font-weight:600;box-shadow:0 8px 24px rgba(225,29,46,.3)}
+.primary-panel .btn-primary:hover{filter:brightness(1.1)}
+.btn-circle.disabled{background-color:var(--px-surface)!important;border-color:var(--px-border)!important;color:#9ca3af!important}
+
+/* install wizard: modal selesai, langkah selesai */
+#finished .modal-content{background:var(--px-surface);border:1px solid var(--px-border);border-radius:18px;color:var(--px-text);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#finished .modal-header,#finished .modal-footer{border-color:var(--px-border)}
+#finished .modal-title{color:var(--px-text)!important}
+#finished .close{color:#9ca3af;text-shadow:none;opacity:1}
+#finished .card{background:#0a0f1c!important;border:1px solid var(--px-border)!important}
+#finished .card-header.bg-warning{background:rgba(245,158,11,.14)!important;color:#fbbf24!important;border-bottom:1px solid rgba(245,158,11,.3)!important}
+#finished .alert-warning{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#fcd34d}
+#finished .alert-success{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7}
+#finished .text-muted{color:#9ca3af!important}
+#finished .btn-secondary,#finished .btn-light{background:var(--px-surface)!important;border:1px solid var(--px-border)!important;color:var(--px-text)!important;border-radius:10px}
+#finished .btn-outline-secondary{border-color:var(--px-border);color:#9ca3af}
+.primary-panel .btn-circle.btn-info:not(.disabled){background:linear-gradient(135deg,#dc2626,#f97316)!important;border-color:transparent!important;color:#fff}
