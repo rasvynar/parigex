@@ -1,0 +1,110 @@
+/* Halaman login Parigex. Semua aturan di-scope ke .px-login supaya halaman lain tidak terpengaruh. */
+html:has(.px-login), body:has(.px-login) { margin: 0; padding: 0 !important; overflow: hidden; background: #090C12; }
+
+.px-login {
+  --pl-bg: #090C12; --pl-bg2: #0D111B; --pl-surface: #141923; --pl-surface2: #1B2230;
+  --pl-border: #272F3C; --pl-text: #E8EAED; --pl-muted: #929BAA;
+  --pl-red: #E53935; --pl-danger: #FF6B6B;
+  --pl-grad: linear-gradient(110deg, #E53935, #FF9D24);
+  /* menutupi seluruh layar di luar alur halaman, jadi tidak ada scrollbar dokumen */
+  position: fixed; inset: 0; overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+  background: var(--pl-bg);
+  color: var(--pl-text);
+  font-family: Inter, Geist, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.4;
+}
+.px-login *, .px-login *::before, .px-login *::after { box-sizing: border-box; }
+.px-login p { margin: 0; }
+
+/* Panel kiri: branding */
+.px-login .px-brand {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 48px 56px;
+  background:
+    radial-gradient(640px 420px at 0% 100%, rgba(229,57,53,.30), transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--pl-bg2);
+  border-right: 1px solid var(--pl-border);
+}
+.px-login .px-top, .px-login .px-hero { position: relative; z-index: 1; }
+.px-login .px-hero { margin: auto 0; }
+.px-login .px-logo { display: block; width: 240px; max-width: 100%; height: auto; }
+.px-login .px-logo img { max-width: 100%; height: auto; }
+.px-login .px-tagline { margin-top: 14px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--pl-muted); }
+.px-login .px-headline { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+.px-login .px-headline span {
+  background: var(--pl-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.px-login .px-sub { margin-top: 16px; font-size: 16px; color: var(--pl-muted); }
+.px-login .px-net {
+  position: absolute; right: 0; bottom: 48px; width: 460px; max-width: 80%;
+  opacity: .7; pointer-events: none;
+}
+
+/* Panel kanan: kartu */
+.px-login .px-side { display: flex; align-items: center; justify-content: center; padding: 48px 32px; background: var(--pl-bg); }
+.px-login .px-card {
+  width: 100%; max-width: 400px; padding: 32px;
+  background: var(--pl-surface); border: 1px solid var(--pl-border); border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+.px-login .px-title { margin: 0; font-size: 24px; font-weight: 650; color: var(--pl-text); }
+.px-login .px-lead { margin: 6px 0 24px; font-size: 14px; color: var(--pl-muted); }
+
+.px-login .px-field { position: relative; margin-bottom: 14px; }
+.px-login .px-ico { position: absolute; left: 14px; top: 23px; transform: translateY(-50%); font-size: 14px; color: var(--pl-muted); pointer-events: none; }
+.px-login .px-input {
+  width: 100%; height: 46px; padding: 0 44px 0 40px; margin: 0;
+  background: var(--pl-bg2); border: 1px solid var(--pl-border); border-radius: 10px;
+  color: var(--pl-text); font-size: 15px; box-shadow: none; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.px-login .px-input::placeholder { color: #6B7483; }
+.px-login .px-input:focus { border-color: var(--pl-red); box-shadow: 0 0 0 3px rgba(229,57,53,.22); }
+.px-login .px-has-error .px-input { border-color: var(--pl-danger); }
+.px-login .px-err { display: block; margin-top: 6px; font-size: 12.5px; color: var(--pl-danger); }
+.px-login .px-eye {
+  position: absolute; right: 5px; top: 5px; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--pl-muted); cursor: pointer;
+}
+.px-login .px-eye:hover { color: var(--pl-text); }
+.px-login .px-eye:focus-visible { outline: 2px solid var(--pl-red); }
+
+.px-login .px-row { display: flex; align-items: center; margin: 4px 0 20px; }
+.px-login .px-check { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13.5px; font-weight: 400; color: var(--pl-muted); cursor: pointer; }
+.px-login .px-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--pl-red); }
+
+.px-login .px-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 46px; padding: 0; border: 0; border-radius: 10px;
+  background: var(--pl-grad); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: filter .15s, transform .05s;
+}
+.px-login .px-btn:hover { filter: brightness(1.08); }
+.px-login .px-btn:active { transform: translateY(1px); }
+.px-login .px-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.px-login .px-btn-alt { background: var(--pl-surface2); border: 1px solid var(--pl-border); color: var(--pl-text); }
+.px-login .px-social { margin-top: 10px; }
+.px-login .px-or {
+  display: flex; align-items: center; gap: 12px; margin: 18px 0 4px;
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--pl-muted);
+}
+.px-login .px-or::before, .px-login .px-or::after { content: ""; flex: 1; height: 1px; background: var(--pl-border); }
+.px-login .px-legal { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--pl-border); font-size: 11.5px; line-height: 1.5; text-align: center; color: var(--pl-muted); }
+.px-login .px-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .px-login { grid-template-columns: 1fr; }
+  .px-login .px-brand { padding: 28px 24px; border-right: 0; border-bottom: 1px solid var(--pl-border); }
+  .px-login .px-hero, .px-login .px-net { display: none; }
+  .px-login .px-side { padding: 28px 16px; }
+}
+
+@media (max-height: 760px) {
+  .px-login .px-net { display: none; }
+}

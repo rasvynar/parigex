@@ -1,14 +1,12 @@
 @extends('layouts.librenmsv1')
 
+@push('styles')
+    <link href="{{ asset('images/parigex-login.css') }}?v=2" rel="stylesheet">
+@endpush
+
 @section('content')
-<div class="container">
-    <div class="row">
-        <div class="col-md-6 col-md-offset-3 tw:mt-20">
-            @include('auth.login-form')
-        </div>
-    </div>
+    @include('auth.login-form')
     @if($errors->any())
         <script>toastr.error('{{ $errors->first() }}')</script>
     @endif
-</div>
 @endsection
