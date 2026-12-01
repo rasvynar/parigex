@@ -1,0 +1,77 @@
+/* Parigex installer: layout dua bagian (branding kiri, form kanan) */
+.px-install{
+    --pi-bg:#090C12;--pi-bg2:#0D111B;--pi-surface:#141923;--pi-surface2:#1B2230;--pi-line:#272F3C;
+    --pi-red:#E53935;--pi-orange:#FF9D24;--pi-text:#E8EAED;--pi-muted:#929BAA;--pi-ok:#46B87A;--pi-warn:#F5B942;
+    --pi-grad:linear-gradient(110deg,#E53935,#FF9D24);
+    font-family:Inter,Geist,"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--pi-text);
+}
+.px-shell{
+    min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    background:
+        radial-gradient(700px 420px at 0% 0%,rgba(229,57,53,.16),transparent 65%),
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/44px 44px,
+        var(--pi-bg);
+}
+
+/* kiri: branding */
+.px-brand{position:relative;display:flex;align-items:center;justify-content:center;padding:3rem;overflow:hidden}
+.px-brand-inner{position:relative;z-index:1;width:100%;max-width:420px}
+.px-logo{display:block;width:auto;max-width:100%;max-height:72px;height:auto;margin:0 0 .9rem}
+.px-tagline{letter-spacing:.32em;text-transform:uppercase;font-size:.68rem;color:var(--pi-muted);margin-bottom:2.4rem}
+.px-brand-title{font-size:1.9rem;font-weight:700;margin:0 0 .6rem;color:var(--pi-text)}
+.px-brand-text{margin:0;line-height:1.6;color:var(--pi-muted)}
+.px-net{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;color:var(--pi-red);opacity:.35;pointer-events:none}
+
+/* kanan: kartu */
+.px-main{display:flex;align-items:center;justify-content:center;padding:2rem}
+.px-card{width:100%;max-width:480px;background:var(--pi-surface);border:1px solid var(--pi-line);border-radius:16px;padding:1.75rem;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#step-title{font-size:1.25rem;font-weight:700;margin:0 0 1.25rem;padding:0;color:var(--pi-text)}
+
+/* progress langkah (kelas dan id dipertahankan karena dipakai JS) */
+.px-steps{display:flex;align-items:flex-start;margin:0 0 1.5rem}
+.px-step{display:flex;flex-direction:column;align-items:center;gap:.45rem;min-width:72px}
+.px-step-label{font-size:.72rem;color:var(--pi-muted)}
+.px-steps .install-progress{display:block;flex:1;width:auto;height:2px;margin:17px 0 0;background:var(--pi-line)!important;box-shadow:none}
+.px-steps .install-progress.complete{background:var(--pi-grad)!important}
+.px-steps>.install-progress:first-child,.px-steps>.install-progress:last-child{display:none}
+.px-steps .install-step.btn-circle{
+    width:36px;height:36px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:.9rem;line-height:1;box-shadow:none;animation:none;
+    background:var(--pi-surface2)!important;border:1px solid var(--pi-line)!important;color:var(--pi-muted)!important;
+}
+.px-steps .install-step.btn-info,.px-steps .install-step.btn-outline-info{background:var(--pi-grad)!important;border-color:transparent!important;color:#fff!important}
+.px-steps .install-step.btn-outline-primary,.px-steps .install-step.btn-primary{background:var(--pi-bg2)!important;border:1px solid var(--pi-red)!important;color:var(--pi-red)!important;box-shadow:0 0 0 4px rgba(229,57,53,.15)}
+.px-steps .install-step.disabled{opacity:.45;pointer-events:none}
+
+/* form */
+.px-group{margin-bottom:.9rem}
+.px-field{position:relative}
+.px-field .px-icon{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);color:var(--pi-muted);font-size:.9rem;pointer-events:none}
+.px-field .px-eye{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--pi-muted);padding:.5rem .65rem;cursor:pointer}
+.px-field .px-eye:hover{color:var(--pi-text)}
+.px-install .form-control{height:46px;padding-left:2.6rem;border-radius:10px;background:var(--pi-bg2)!important;border:1px solid var(--pi-line)!important;color:var(--pi-text)!important}
+.px-install .form-control.px-has-eye{padding-right:2.8rem}
+.px-install .form-control::placeholder{color:#6b7480}
+.px-install .form-control:focus{border-color:var(--pi-red)!important;box-shadow:0 0 0 3px rgba(229,57,53,.22)!important}
+.px-install .form-control.is-invalid{border-color:var(--pi-red)!important}
+.px-install .invalid-feedback{display:block;color:#ff8a80}
+.px-install .btn-primary{background:var(--pi-grad)!important;border:0!important;color:#fff!important;border-radius:10px;font-weight:600;box-shadow:0 8px 22px rgba(229,57,53,.28)}
+.px-install .btn-primary:hover{filter:brightness(1.08)}
+.px-submit{height:46px;margin-top:.4rem}
+.px-install .alert-danger{background:rgba(229,57,53,.1);border:1px solid rgba(229,57,53,.35);color:#ffb4ad;border-radius:10px}
+
+/* bawaan wizard yang masih dipakai halaman lain */
+.rotate-if-collapsed{transition:.4s transform ease-in-out}
+[data-toggle="collapse"]{cursor:pointer}
+[data-toggle="collapse"][aria-expanded="true"] .rotate-if-collapsed{transform:rotate(180deg)}
+
+@media (max-width:900px){
+    .px-shell{grid-template-columns:minmax(0,1fr)}
+    .px-brand{padding:2rem 1.5rem 0}
+    .px-brand-title{font-size:1.5rem}
+    .px-tagline{margin-bottom:1.4rem}
+    .px-net{display:none}
+    .px-main{padding:1.25rem}
+}

@@ -10,124 +10,45 @@
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap4.min.js') }}"></script>
     <script src="{{ asset('js/clipboard.min.js') }}"></script>
-    <style>
-        body {
-            background-color: #046C8B;
-        }
-
-        .primary-panel {
-            padding: 0;
-            border: 0;
-            box-shadow: 3px 3px 30px #222;
-            min-height: 540px;
-        }
-
-        .btn-circle {
-            width: 60px;
-            height: 60px;
-            padding: 8px 14px;
-            border-radius: 30px;
-            font-size: 24px;
-            line-height: 1.7;
-            box-shadow: 2px 2px 4px grey;
-            position: relative;
-        }
-
-        @keyframes step-pulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7), 2px 2px 4px grey;
-                transform: scale(1);
-            }
-            50% {
-                box-shadow: 0 0 0 10px rgba(0, 123, 255, 0), 2px 2px 4px grey;
-                transform: scale(1.08);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(0, 123, 255, 0), 2px 2px 4px grey;
-                transform: scale(1);
-            }
-        }
-
-        .btn-circle.step-next {
-            animation: step-pulse 2s infinite ease-in-out;
-            z-index: 2;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .btn-circle.step-next {
-                animation: none;
-                box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.5), 2px 2px 4px grey;
-            }
-        }
-
-        .card-img-top {
-            background-color: #EEEEEE;
-        }
-
-        #progress-icons {
-            background: linear-gradient(to bottom, #EEEEEE 50%, white 50%)
-        }
-
-        .btn-circle.disabled {
-            opacity: 1;
-            background-color: #62bcca;
-            border-color: #64c0ce;
-        }
-        .btn-circle.btn-outline-info:not(:hover) {
-            background-color: white;
-        }
-        .btn-circle.btn-primary-info:not(:hover) {
-            background-color: white;
-        }
-
-        .install-progress {
-            margin: auto -1px auto 0;
-            height: 14px;
-            display: inline-block;
-            width: 100%;
-            background-color: lightgray;
-            box-shadow: inset 0 6px 4px -5px black,
-            inset 0 -6px 4px -7px black;
-        }
-
-        .install-progress.loop {
-            box-shadow: inset 0 6px 4px -5px black,
-            inset 0 -6px 4px -7px black,
-            inset 8px 0 4px -6px grey; /* missing button shadow */
-        }
-
-        .install-progress.complete {
-            background-color: #db202e;
-        }
-
-        #step-title {
-            padding-bottom: 20px;
-        }
-
-        .rotate-if-collapsed {
-            transition: .4s transform ease-in-out;
-        }
-
-        [data-toggle="collapse"] {
-            cursor: pointer;
-        }
-
-        [data-toggle="collapse"][aria-expanded="true"] .rotate-if-collapsed {
-            transform: rotate(180deg);
-        }
-    </style>
     @yield('style')
     <link href="{{ asset('images/parigex-theme.css') }}?v=3" rel="stylesheet">
+    <link href="{{ asset('images/parigex-install.css') }}?v=1" rel="stylesheet">
 </head>
-<body>
-<div class="container">
-    <div class="card col-lg-8 offset-lg-2 col-md-10 offset-md-1 col-12 primary-panel">
-        <div class="card-img-top">
-            <img class="card-img-top p-4" src="{{ asset(\App\Facades\LibrenmsConfig::get('title_image', "images/librenms_logo_light.svg")) }}" alt="Parigex">
-            <div id="progress-icons" class="d-flex flex-row justify-content-around">
+<body class="px-install">
+@php
+    $labels = ['checks' => 'Checks', 'database' => 'Database', 'user' => 'Account', 'finish' => 'Finish'];
+@endphp
+<div class="px-shell">
+    <aside class="px-brand">
+        <div class="px-brand-inner">
+            <img class="px-logo" src="{{ asset(\App\Facades\LibrenmsConfig::get('title_image', 'images/parigex1.png')) }}" alt="Parigex">
+            <div class="px-tagline">Network Monitoring System</div>
+            <h1 class="px-brand-title">@yield('brand_title', 'Get Started')</h1>
+            <p class="px-brand-text">@yield('brand_text', 'Complete the setup to start using Parigex.')</p>
+        </div>
+        <svg class="px-net" viewBox="0 0 400 200" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" stroke-width="1" fill="none">
+                <path d="M10 170 L110 110 L200 140 L290 60 L390 90"/>
+                <path d="M110 110 L160 30 L290 60"/>
+                <path d="M200 140 L255 192"/>
+            </g>
+            <g fill="#FF9D24">
+                <circle cx="10" cy="170" r="3"/>
+                <circle cx="110" cy="110" r="3.5"/>
+                <circle cx="200" cy="140" r="3"/>
+                <circle cx="290" cy="60" r="3.5"/>
+                <circle cx="390" cy="90" r="3"/>
+                <circle cx="160" cy="30" r="2.5"/>
+                <circle cx="255" cy="192" r="2.5"/>
+            </g>
+        </svg>
+    </aside>
+    <main class="px-main">
+        <div class="px-card">
+            <div class="px-steps">
                 <div class="install-progress complete"></div>
                 @foreach($steps as $name => $controller)
-                    <div>
+                    <div class="px-step">
                         <a href="{{ route('install.' . $name) }}"
                            id="install-step-{{ $name }}"
                            class="install-step btn btn-circle
@@ -141,29 +62,22 @@
                         >
                             <i class="{{ $controller->icon() }}"></i>
                         </a>
+                        <span class="px-step-label">{{ $labels[$name] ?? __("install.$name.title") }}</span>
                     </div>
                     <div id="progress-{{ $name }}-bar" class="install-progress loop @if($controller->complete() || $step == 'finish') complete @endif"></div>
                 @endforeach
             </div>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <h2 id="step-title">{{ __("install.$step.title") }}</h2>
-                </div>
-            </div>
-            <div class="row">
-                <div id="error-box" class="col-12">
-                    @if(!empty($messages))
-                        @foreach($messages as $message)
-                            <div class="alert alert-danger">{{ $message }}</div>
-                        @endforeach
-                    @endif
-                </div>
+            <h2 id="step-title">@hasSection('card_title')@yield('card_title')@else{{ __("install.$step.title") }}@endif</h2>
+            <div id="error-box">
+                @if(!empty($messages))
+                    @foreach($messages as $message)
+                        <div class="alert alert-danger">{{ $message }}</div>
+                    @endforeach
+                @endif
             </div>
             @yield('content')
         </div>
-    </div>
+    </main>
 </div>
 <script>
     var step = '{{ $step }}';
