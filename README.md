@@ -1,6 +1,6 @@
 # Parigex
 
-Parigex adalah fork LibreNMS dengan tema, branding, dan fitur tambahan (halaman Access Point UniFi, Ping/Traceroute, grafik traffic realtime, Bulk Add Devices). Dikembangkan oleh PT Jamparing Masagi.
+Parigex adalah fork LibreNMS dengan tema, branding, dan fitur tambahan (halaman Access Point, Ping/Traceroute, grafik traffic realtime, Bulk Add Devices). Dikembangkan oleh Rasvynar.
 
 - Lisensi: GPLv3 (lihat `LICENSE.txt` dan `NOTICE`).
 - Instalasi dengan Docker Compose: lihat `deploy/README.md`.
