@@ -162,6 +162,9 @@
 </div>
 @endif
 <span class="message" id="message"></span>
+@unless($bare)
+@include('overview.parigex-summary')
+@endunless
 <div class="grid-stack"></div>
 </div>
 @endsection
