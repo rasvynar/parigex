@@ -118,6 +118,9 @@ Route::middleware(['auth'])->group(function (): void {
     Route::post('unifi-setup/save', [\App\Http\Controllers\UnifiSetupController::class, 'save'])->middleware('can:admin')->name('unifi-setup.save');
     Route::get('unifi-clients', [\App\Http\Controllers\UnifiClientsController::class, 'index'])->middleware('can:admin')->name('unifi-clients');
     Route::get('unifi-clients/data', [\App\Http\Controllers\UnifiClientsController::class, 'data'])->middleware('can:admin')->name('unifi-clients.data');
+    Route::get('bandwidth-setup', [\App\Http\Controllers\BandwidthSetupController::class, 'index'])->middleware('can:admin')->name('bandwidth-setup');
+    Route::get('bandwidth-setup/ports', [\App\Http\Controllers\BandwidthSetupController::class, 'ports'])->middleware('can:admin')->name('bandwidth-setup.ports');
+    Route::post('bandwidth-setup/save', [\App\Http\Controllers\BandwidthSetupController::class, 'save'])->middleware('can:admin')->name('bandwidth-setup.save');
     // pages
     Route::post('alert/{fault}/ack', [AlertController::class, 'ack'])->name('alert.ack');
     Route::post('fault/{fault}/ack', [AlertController::class, 'ack'])->name('fault.ack');

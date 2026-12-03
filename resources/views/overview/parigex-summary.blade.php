@@ -50,13 +50,13 @@
     </a>
     @endif
     <div class="px-sum-card px-neutral">
-        <div class="px-sum-label">Bandwidth</div>
+        <div class="px-sum-label">Bandwidth @if($pxUser->can('admin'))<a href="{{ url('bandwidth-setup') }}" title="Atur port bandwidth" aria-label="Atur port bandwidth" style="float:right;color:inherit;opacity:.65"><i class="fas fa-cog" aria-hidden="true"></i></a>@endif</div>
         @if($pxBw)
             <div class="px-sum-value px-sum-small">&darr; {{ $pxFmt($pxBw['in']) }}</div>
             <div class="px-sum-sub">&uarr; {{ $pxFmt($pxBw['out']) }}</div>
         @else
             <div class="px-sum-value px-sum-small">Belum diatur</div>
-            <div class="px-sum-sub">port belum dipilih</div>
+            <div class="px-sum-sub">port belum dipilih @if($pxUser->can('admin'))&middot; <a href="{{ url('bandwidth-setup') }}">atur sekarang</a>@endif</div>
         @endif
     </div>
 </div>
