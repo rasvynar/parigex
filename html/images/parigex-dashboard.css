@@ -14,16 +14,3 @@ a.px-sum-card:hover{color:inherit;text-decoration:none;border-color:var(--px-red
 a.px-sum-card:focus-visible{outline:2px solid var(--px-red);outline-offset:2px}
 .px-stale{opacity:.6;font-style:italic}
 .px-stale::after{content:' (data lama)'}
-
-/* Pixel cat animation next to Alerts menu */
-.px-cat{display:inline-block;width:24px;height:24px;vertical-align:middle;margin-left:6px;animation:px-cat-bounce 2s ease-in-out infinite}
-.px-cat svg{width:100%;height:100%}
-@keyframes px-cat-bounce{
-    0%,100%{transform:translateY(0) rotate(-2deg)}
-    25%{transform:translateY(-4px) rotate(2deg)}
-    50%{transform:translateY(0) rotate(-2deg)}
-    75%{transform:translateY(-2px) rotate(1deg)}
-}
-@media (prefers-reduced-motion:reduce){
-    .px-cat{animation:none}
-}
