@@ -609,6 +609,7 @@
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-hover="dropdown" data-toggle="dropdown">
                         <i class="fa fa-exclamation-circle text-{{ $alert_menu_class }} fa-fw fa-lg" aria-hidden="true"></i> {{ __('Alerts') }}
+                        <span class="px-cat" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="10" width="3" height="3" fill="#ff2d3d"/><rect x="16" y="10" width="3" height="3" fill="#ff2d3d"/><path d="M7 15 Q12 18 17 15" stroke="#ff2d3d" stroke-width="2" stroke-linecap="round"/><polygon points="4,8 6,4 8,8" fill="#ff2d3d"/><polygon points="16,8 18,4 20,8" fill="#ff2d3d"/></svg></span>
                     </a>
                     <ul class="dropdown-menu">
                         @can('viewAny', \App\Models\Alert::class)

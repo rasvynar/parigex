@@ -21,7 +21,7 @@
         }
     }
 @endphp
-<link href="{{ asset('images/parigex-dashboard.css') }}?v=3" rel="stylesheet">
+<link href="{{ asset('images/parigex-dashboard.css') }}?v=4" rel="stylesheet">
 <div class="px-sum">
     <div class="px-sum-card px-ok">
         <div class="px-sum-label">Device up</div>
