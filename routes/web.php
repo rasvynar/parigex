@@ -121,6 +121,8 @@ Route::middleware(['auth'])->group(function (): void {
     Route::get('bandwidth-setup', [\App\Http\Controllers\BandwidthSetupController::class, 'index'])->middleware('can:admin')->name('bandwidth-setup');
     Route::get('bandwidth-setup/ports', [\App\Http\Controllers\BandwidthSetupController::class, 'ports'])->middleware('can:admin')->name('bandwidth-setup.ports');
     Route::post('bandwidth-setup/save', [\App\Http\Controllers\BandwidthSetupController::class, 'save'])->middleware('can:admin')->name('bandwidth-setup.save');
+    // Bandwidth summary JSON endpoint (non-admin, auth only)
+    Route::get('bandwidth-summary/data', [\App\Http\Controllers\BandwidthSummaryController::class, 'data'])->name('bandwidth-summary.data');
     // pages
     Route::post('alert/{fault}/ack', [AlertController::class, 'ack'])->name('alert.ack');
     Route::post('fault/{fault}/ack', [AlertController::class, 'ack'])->name('fault.ack');
