@@ -26,7 +26,7 @@ services:
     restart: always
 
   parigex:
-    image: ${PARIGEX_IMAGE}
+    image: ghcr.io/rasvynar/parigex:${PARIGEX_TAG:-26.10.2-p2}
     container_name: parigex
     hostname: parigex
     cap_add:
@@ -55,7 +55,7 @@ services:
     restart: always
 
   dispatcher:
-    image: ${PARIGEX_IMAGE}
+    image: ghcr.io/rasvynar/parigex:${PARIGEX_TAG:-26.10.2-p2}
     container_name: parigex_dispatcher
     hostname: parigex-dispatcher
     cap_add:
@@ -81,7 +81,7 @@ services:
       - "SIDECAR_DISPATCHER=1"
     restart: always
 
-  # Opsional, image tertutup. Aktifkan dengan COMPOSE_PROFILES=collector di .env
+  # Opsional. Aktifkan dengan COMPOSE_PROFILES=collector di .env
   collector:
     image: ${COLLECTOR_IMAGE:-ghcr.io/rasvynar/parigex-collector:1.0.0-rc2}
     container_name: parigex_collector

@@ -1,7 +1,7 @@
 # Parigex: instalasi (image public, tanpa token)
 
 Panduan ini untuk server baru (Ubuntu 22.04 / 24.04). Jalankan berurutan dari atas ke bawah.
-Tidak perlu token GitHub. Versi dengan token ada di `README.md`.
+Tidak perlu token GitHub.
 
 Kebutuhan: akses internet dan port **2607/TCP** bisa dibuka.
 
